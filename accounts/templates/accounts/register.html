@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup - KotaTiffin 🍱</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4 antialiased">
+
+    <div class="max-w-md w-full bg-white border border-slate-200 rounded-3xl p-8 shadow-md">
+        <div class="text-center mb-8">
+            <span class="text-4xl">🚀</span>
+            <h1 class="text-2xl font-black text-slate-900 mt-3 tracking-tight">Naya Account Banaein</h1>
+            <p class="text-slate-500 text-sm mt-1">Ekdum simple aur fast registration bhae!</p>
+        </div>
+
+        {% if form.errors %}
+            <div class="bg-red-50 text-red-700 border border-red-100 rounded-xl p-3 text-xs text-center mb-4">
+                {% for field in form %}
+                    {% for error in field.errors %}{{ error }}<br>{% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}{{ error }}<br>{% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 tracking-wider uppercase mb-1.5">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-white bg-slate-900 hover:bg-orange-500 rounded-xl shadow-xs cursor-pointer transition-all">
+                Create Account 🍱
+            </button>
+        </form>
+
+        <p class="text-center text-sm text-slate-500 mt-6">
+            Pehle se account hai? <a href="{% url 'login' %}" class="font-bold text-orange-500 hover:underline">Yahan se Login karo</a>
+        </p>
+    </div>
+
+</body>
+</html>

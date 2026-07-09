@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KotaTiffin Connect — Premium Mess Network 🍱</title>
+    <!-- Modern Tailwind Play CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#fafafa] text-slate-900 font-sans antialiased selection:bg-orange-500 selection:text-white">
+
+    <!-- Top Glow Line -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-400"></div>
+
+    <!-- Premium Navbar -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-100 sticky top-0 z-50 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                
+                <!-- Logo Brand -->
+                <div class="flex items-center gap-3 group cursor-pointer">
+                    <div class="bg-gradient-to-br from-orange-500 to-amber-500 text-white w-10 h-10 rounded-2xl flex items-center justify-center shadow-md shadow-orange-500/20 transform group-hover:rotate-6 transition-transform">
+                        <span class="text-xl">🍱</span>
+                    </div>
+                    <span class="text-xl font-black tracking-tight bg-gradient-to-r from-slate-900 via-orange-600 to-amber-600 bg-clip-text text-transparent">
+                        KotaTiffin <span class="font-light text-slate-500">Connect</span>
+                    </span>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex items-center gap-6">
+                    {% if user.is_authenticated %}
+                        <div class="flex items-center gap-4">
+                            <!-- User Welcome Widget -->
+                            <div class="hidden sm:flex flex-col text-right">
+                                <span class="text-xs text-slate-400 font-medium">Welcome back,</span>
+                                <span class="text-sm font-bold text-slate-800">Bhai {{ user.username }}</span>
+                            </div>
+                            <div class="w-9 h-9 bg-orange-100 border border-orange-200 text-orange-700 font-bold rounded-xl flex items-center justify-center text-sm shadow-xs">
+                                {{ user.username|slice:":1"|upper }}
+                            </div>
+                            
+                            <!-- Divider -->
+                            <div class="h-5 w-px bg-slate-200"></div>
+                            
+                            <!-- Actions -->
+                            <a href="{% url 'logout' %}" class="text-xs font-bold text-rose-500 hover:text-rose-600 bg-rose-50 hover:bg-rose-100/70 px-3 py-2 rounded-xl transition-all">
+                                Logout
+                            </a>
+                        </div>
+                    {% else %}
+                        <!-- Call To Action (Auth Link) -->
+                        <div class="flex items-center gap-4">
+                            <a href="{% url 'login' %}" class="text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">Sign In</a>
+                            <a href="{% url 'register' %}" class="inline-flex items-center justify-center px-4 py-2.5 text-sm font-bold text-white bg-slate-900 hover:bg-orange-500 rounded-xl shadow-md shadow-slate-950/10 hover:shadow-orange-500/20 transition-all transform hover:-translate-y-0.5">
+                                Join as Student
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Interactive Hero Banner -->
+    <header class="relative overflow-hidden bg-white border-b border-slate-200/60 py-16 sm:py-20">
+        <!-- Abstract Background Glows -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none opacity-40">
+            <div class="absolute top-[-10%] left-[10%] w-[300px] h-[300px] bg-orange-400/20 blur-3xl rounded-full animate-pulse"></div>
+            <div class="absolute bottom-[10%] right-[5%] w-[250px] h-[250px] bg-amber-400/20 blur-3xl rounded-full"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-orange-50 border border-orange-100 text-orange-600 text-xs font-bold tracking-wide uppercase rounded-full mb-4">
+                🚀 Built for Kota Super-Students
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-none max-w-4xl mx-auto">
+                No More Bad Mess Days. <br class="hidden sm:inline">
+                <span class="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">Premium Food Delivered.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-slate-500 text-base sm:text-lg mt-6 leading-relaxed">
+                Kota ke best dynamic rating messes se tied-up. Zero automated charges, pure real-time monitoring, aur ghar jaisa hygienic swad seedha aapke room tak.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Live Market Space -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Grid Utility Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200/60 pb-6 mb-10">
+            <div>
+                <h2 class="text-2xl font-black text-slate-900 tracking-tight">Today's Premium Thalis</h2>
+                <p class="text-sm text-slate-400 mt-0.5">Fresh items updated live from the kitchen</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="flex h-2.5 w-2.5 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span class="text-xs font-bold tracking-wider text-slate-500 uppercase bg-slate-100 px-3 py-1.5 border border-slate-200/80 rounded-xl">
+                    Kitchen Status: Active
+                </span>
+            </div>
+        </div>
+
+        <!-- Premium Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for meal in meals %}
+            <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs hover:shadow-xl hover:border-slate-300/90 transition-all duration-300 overflow-hidden flex flex-col h-full group">
+                
+                <!-- Card Header Details -->
+                <div class="p-6 sm:p-8 flex-1">
+                    <div class="flex justify-between items-start gap-4 mb-5">
+                        {% if meal.meal_type == 'VEG' %}
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-xl text-xs font-extrabold tracking-wide">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> PURE VEG 🟢
+                            </span>
+                        {% else %}
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-50 text-rose-700 border border-rose-100 rounded-xl text-xs font-extrabold tracking-wide">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> NON-VEG 🔴
+                            </span>
+                        {% endif %}
+                        
+                        <!-- Premium Price Tag -->
+                        <div class="text-right">
+                            <span class="text-3xl font-black text-slate-900 tracking-tight"><span class="text-lg font-bold text-orange-500 mr-0.5">₹</span>{{ meal.price }}</span>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">All Inclusive</p>
+                        </div>
+                    </div>
+
+                    <!-- Meal Meta -->
+                    <h3 class="text-2xl font-black text-slate-900 tracking-tight group-hover:text-orange-500 transition-colors duration-200 mb-2">
+                        {{ meal.name }}
+                    </h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        {{ meal.description }}
+                    </p>
+                </div>
+
+                <!-- Order Action Core Area -->
+                <div class="p-6 sm:p-8 pt-0 bg-linear-to-b from-white to-slate-50/60 border-t border-slate-100">
+                    <form action="{% url 'place_order' meal.id %}" method="POST" class="space-y-4">
+                        {% csrf_token %}
+                        <input type="hidden" name="quantity" value="1">
+                        
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-extrabold text-slate-400 tracking-wider uppercase">Delivery Address</label>
+                            <input type="text" name="address" required 
+                                   placeholder="e.g., Kunhari, Landmark City, Room 302" 
+                                   class="w-full bg-white border border-slate-200/80 text-slate-800 text-sm px-4 py-3 rounded-xl focus:outline-hidden focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 transition-all placeholder:text-slate-300 font-medium shadow-2xs">
+                        </div>
+
+                        <!-- Submit Button with Transition Micro-Effects -->
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 text-sm font-black text-white bg-slate-900 hover:bg-orange-500 rounded-xl cursor-pointer shadow-md shadow-slate-900/10 hover:shadow-orange-500/20 transition-all duration-200 transform active:scale-[0.99]">
+                            Confirm Instant Order
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+            {% empty %}
+            <!-- Top Quality Empty Placeholder Grid State -->
+            <div class="col-span-full bg-white border-2 border-dashed border-slate-200 rounded-3xl p-16 text-center shadow-2xs">
+                <div class="text-4xl mb-3">📦</div>
+                <h3 class="text-lg font-bold text-slate-800">No Meals Live Right Now</h3>
+                <p class="text-slate-400 text-sm max-w-xs mx-auto mt-1">Bhai, admin panel par jao aur mast-mast thalis add karo taaki yahan dikhna shuru ho jaye!</p>
+                <a href="/admin/" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-orange-500 hover:text-orange-600 bg-orange-50 px-3 py-2 rounded-xl transition-all border border-orange-100">
+                    Go to Admin Panel &rarr;
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <!-- Minimal Clean Footer -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 border-t border-slate-200/60 mt-16 text-center text-xs text-slate-400 font-medium">
+        &copy; 2026 KotaTiffin Connect Network. Made with ❤️ for backend devs.
+    </footer>
+
+</body>
+</html>
