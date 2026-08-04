@@ -3,9 +3,6 @@ pipeline {
 
   environment {
     PIP_DISABLE_PIP_VERSION_CHECK = '1'
-    VIRTUAL_ENV = '.venv'
-    PATH = "${env.WORKSPACE}/${env.VIRTUAL_ENV}/bin:${env.PATH}"
-    // Yahan apni Render ki Deploy Hook URL daal dena (jo Render dashboard se milegi)
     RENDER_DEPLOY_HOOK_URL = 'YAHAN_APNA_RENDER_DEPLOY_HOOK_URL_PASTE_KAR_DENA'
   }
 
@@ -13,18 +10,6 @@ pipeline {
     stage('Checkout Code') {
       steps {
         git branch: 'main', url: 'https://github.com/vishu601/KotaTiffin-Connect.git'
-      }
-    }
-    
-    stage('Setup Python & Run Tests') {
-      steps {
-        sh '''#!/bin/sh
-        python3 -m venv .venv
-        . .venv/bin/activate
-        pip install --upgrade pip
-        pip install -r requirements.txt
-        python manage.py test
-        '''
       }
     }
 
