@@ -5,8 +5,8 @@ pipeline {
     PIP_DISABLE_PIP_VERSION_CHECK = '1'
     VIRTUAL_ENV = '.venv'
     PATH = "${env.WORKSPACE}/${env.VIRTUAL_ENV}/bin:${env.PATH}"
-    RENDER_API_KEY = credentials('render-api-key')
-    RENDER_SERVICE_ID = credentials('render-service-id')
+    // Yahan apni Render ki Deploy Hook URL daal dena (jo Render dashboard se milegi)
+    RENDER_DEPLOY_HOOK_URL = 'YAHAN_APNA_RENDER_DEPLOY_HOOK_URL_PASTE_KAR_DENA'
   }
 
   stages {
@@ -31,25 +31,22 @@ pipeline {
     stage('Build & Deploy with Docker') {
       steps {
         sh '''#!/bin/sh
-        docker compose down
+        docker compose down || true
         docker compose up --build -d
         '''
       }
     }
 
-    stage('Deploy to Render') {
+    stage('Deploy to Render via Webhook') {
       steps {
         sh '''#!/bin/sh
-        if [ -z "$RENDER_API_KEY" ] || [ -z "$RENDER_SERVICE_ID" ]; then
-          echo "Render credentials are not configured. Skipping deployment."
+        if [ "$RENDER_DEPLOY_HOOK_URL" = "https://api.render.com/deploy/srv-d9onv3jm8hqs739gssh0?key=1yPk_BHswIY" ]; then
+          echo "Render Deploy Hook URL is not set. Skipping deployment."
           exit 0
         fi
 
-        curl -s -X POST \
-          -H "Authorization: Bearer $RENDER_API_KEY" \
-          -H "Content-Type: application/json" \
-          -d '{"serviceId":"'"$RENDER_SERVICE_ID"'"}' \
-          https://api.render.com/v1/services/$RENDER_SERVICE_ID/deploys
+        echo "Triggering Render deployment..."
+        curl -X POST "$RENDER_DEPLOY_HOOK_URL"
         '''
       }
     }
