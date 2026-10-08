@@ -1,0 +1,52 @@
+services:
+ 
+  db:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: kotatiffin_db
+      POSTGRES_USER: tiffin_user
+      POSTGRES_PASSWORD: tiffin_secure_pwd
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tiffin_user -d kotatiffin_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  web:
+    build: .
+    command: >
+      sh -c "python manage.py makemigrations &&
+             python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/app
+    ports:
+      - "7500:8000"
+    environment:
+      - DB_NAME=kotatiffin_db
+      - DB_USER=tiffin_user
+      - DB_PASSWORD=tiffin_secure_pwd
+      - DB_HOST=db
+      - DB_PORT=5432
+    depends_on:
+      db:
+        condition: service_healthy
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafanadata:/var/lib/grafana
+    restart: always
+
+
+volumes:
+  pgdata:
+  mysqldata:
+  mongodata:
+  grafanadata:
+
